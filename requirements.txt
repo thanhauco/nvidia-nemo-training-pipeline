@@ -1,0 +1,9 @@
+nemo_toolkit[all]
+pytorch-lightning
+wandb
+hydra-core
+webdataset
+librosa
+soundfile
+scipy
+matplotlib
