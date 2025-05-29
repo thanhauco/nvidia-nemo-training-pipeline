@@ -1,0 +1,29 @@
+import argparse
+import librosa
+import torch
+from nemo.collections.asr.models import EncDecCTCModelBPE
+
+def transcribe_file(model_path, audio_path):
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    
+    asr_model = EncDecCTCModelBPE.restore_from(model_path)
+    asr_model.freeze()
+    asr_model = asr_model.to(device)
+    
+    # Simple inference loop
+    files = [audio_path]
+    transcriptions = asr_model.transcribe(paths2audio_files=files)
+    
+    print(f"Audio: {audio_path}")
+    print(f"Transcription: {transcriptions[0]}")
+
+def main():
+    parser = argparse.ArgumentParser(description="Transcribe a single audio file")
+    parser.add_argument("--model_path", type=str, required=True, help="Path to .nemo checkpoint")
+    parser.add_argument("--audio_path", type=str, required=True, help="Path to audio file (.wav or .flac)")
+    args = parser.parse_args()
+
+    transcribe_file(args.model_path, args.audio_path)
+
+if __name__ == "__main__":
+    main()
