@@ -1,0 +1,19 @@
+exp_manager:
+  exp_dir: null
+  name: ${name}
+  create_tensorboard_logger: true
+  create_checkpoint_callback: true
+  checkpoint_callback_params:
+    monitor: "val_wer"
+    mode: "min"
+    save_top_k: 3
+    always_save_nemo: true
+    save_best_model: true
+    every_n_epochs: 1
+  resume_if_exists: false
+  resume_ignore_no_checkpoint: false
+  
+  create_wandb_logger: false
+  wandb_logger_kwargs:
+    name: null
+    project: null
