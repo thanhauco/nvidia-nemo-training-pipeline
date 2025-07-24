@@ -1,0 +1,4 @@
+editdistance
+pytest
+onnx
+onnxruntime
