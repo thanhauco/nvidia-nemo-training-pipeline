@@ -46,3 +46,48 @@ Transcribe a single audio file:
 ```bash
 python transcribe.py --model_path nemo_experiments/Conformer-CTC-BPE/checkpoints/Conformer-CTC-BPE.nemo --audio_path data/sample.wav
 ```
+
+## Advanced Features
+
+### Error Analysis
+Analyze model predictions and generate detailed error reports:
+```bash
+python scripts/error_analysis.py --model_path model.nemo --manifest_path data/test_manifest.json --output_path error_report.json
+```
+
+### ONNX Export
+Export trained models to ONNX format for deployment:
+```bash
+python scripts/export_onnx.py --model_path model.nemo --output_path model.onnx
+```
+
+### Batch Inference
+Process multiple audio files at once:
+```bash
+./scripts/batch_inference.sh model.nemo /path/to/audio/dir output.txt
+```
+
+### Training Visualization
+Visualize training metrics:
+```bash
+python scripts/visualize_metrics.py --log_file training_log.json --output_dir plots
+```
+
+### Conformer-Large Model
+For better accuracy, use the larger model configuration:
+```bash
+python train.py --config-name=conformer_ctc_large
+```
+
+## Testing
+Run unit tests:
+```bash
+pytest tests/
+```
+
+## Multi-GPU Training
+The pipeline automatically detects and uses all available GPUs. To specify the number of GPUs:
+```bash
+python train.py trainer.devices=4
+```
+
