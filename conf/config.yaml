@@ -1,0 +1,18 @@
+# conf/config.yaml
+defaults:
+  - model: conformer_ctc
+  - training: default
+  - cluster: null
+
+name: "Conformer-CTC-Experiment"
+
+exp_manager:
+  exp_dir: null
+  name: ${name}
+  create_tensorboard_logger: true
+  create_checkpoint_callback: true
+  checkpoint_callback_params:
+    monitor: "val_wer"
+    mode: "min"
+    save_top_k: 3
+    always_save_nemo: true
