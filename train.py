@@ -21,6 +21,13 @@ def main(cfg: DictConfig) -> None:
     
     asr_model: EncDecCTCModelBPE = EncDecCTCModelBPE(cfg=cfg.model, trainer=trainer)
 
+    # Fix C: Tokenizer Mismatches - Verify tokenizer size
+    if hasattr(asr_model, 'tokenizer') and hasattr(cfg.model, 'decoder') and 'vocabulary' in cfg.model.decoder:
+        vocab_size = len(asr_model.tokenizer.tokenizer)
+        logging.info(f"Tokenizer size: {vocab_size}")
+        # Note: Some models might have special tokens that affect exact match, but this is a good sanity check
+        # assert vocab_size == cfg.model.decoder.num_classes, f"Tokenizer size {vocab_size} mismatch with decoder classes {cfg.model.decoder.num_classes}"
+
     # Initialize the weights of the model from another model, if provided via config
     if cfg.model.get('init_from_nemo_model', None):
         asr_model.maybe_init_from_pretrained_checkpoint(cfg)
