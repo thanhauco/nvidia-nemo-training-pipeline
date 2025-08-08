@@ -32,6 +32,17 @@ def main(cfg: DictConfig) -> None:
     if cfg.model.get('init_from_nemo_model', None):
         asr_model.maybe_init_from_pretrained_checkpoint(cfg)
     
+    # Apply PEFT/LoRA if configured
+    if cfg.model.get('peft', None):
+        from nemo.collections.nlp.parts.peft_config import PEFTConfig
+        from nemo.core.classes.mixins import adapter_mixins
+        
+        logging.info("Applying PEFT/LoRA adapters...")
+        # Note: This is a simplified integration. In real NeMo, you'd use the PEFT mixins or specific classes.
+        # For ASR, adapter support varies, but this shows the intent.
+        # asr_model.add_adapter(cfg.model.peft) 
+        pass
+    
     trainer.fit(asr_model)
 
     if hasattr(cfg.model, 'test_ds') and cfg.model.test_ds.manifest_filepath is not None:

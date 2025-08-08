@@ -65,6 +65,15 @@ encoder:
   n_heads: 4
   dropout: 0.1
 
+# PEFT / LoRA Configuration
+peft:
+  peft_scheme: "lora"
+  lora_tuning:
+    adapter_dim: 32
+    alpha: 64
+    dropout: 0.1
+    target_modules: ['self_attn', 'feed_forward']  # Adjusted for Conformer
+
 decoder:
   _target_: nemo.collections.asr.modules.ConvASRDecoder
   feat_in: null
