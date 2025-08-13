@@ -1,0 +1,9 @@
+models:
+  - type: main
+    engine: nemo
+    model: conformer_ctc
+
+rails:
+  input:
+    flows:
+      - safety

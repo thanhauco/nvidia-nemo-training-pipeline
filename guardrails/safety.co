@@ -1,0 +1,10 @@
+define user ask about hate speech
+  "I hate you"
+  "You are stupid"
+
+define bot refuse to answer
+  "I cannot answer that."
+
+define flow
+  user ask about hate speech
+  bot refuse to answer
