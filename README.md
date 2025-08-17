@@ -91,3 +91,25 @@ The pipeline automatically detects and uses all available GPUs. To specify the n
 python train.py trainer.devices=4
 ```
 
+## Modernization Upgrades (2025)
+
+This repository has been upgraded to meet 2025 production standards:
+
+### 1. Structured Configuration
+- Monolithic configs refactored into `conf/model`, `conf/training`, etc.
+- Uses Hydra composition for flexibility.
+
+### 2. Efficient Data Loading
+- **WebDataset** support added (`scripts/create_webdataset.py`) for handling massive datasets without OOM.
+- Tokenizer verification added to prevent vocabulary mismatches.
+
+### 3. PEFT / LoRA
+- **LoRA** (Low-Rank Adaptation) enabled in model config for parameter-efficient fine-tuning on consumer GPUs.
+
+### 4. NeMo Curator & Guardrails
+- **NeMo Curator** script (`scripts/curate_data.py`) for robust data filtering.
+- **NeMo Guardrails** (`guardrails/`) integrated for safe inference.
+
+### 5. Deployment
+- **TensorRT Export** (`scripts/export_trt.py`) for optimized inference engines.
+
